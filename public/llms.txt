@@ -28,3 +28,16 @@ Key facts:
 - [Terms of service](https://www.calypso-app.es/terms)
 - [Google Play](https://play.google.com/store/apps/details?id=com.danihg.calypso)
 - [App Store](https://apps.apple.com/app/id6826789436)
+
+## En español
+> Calypso convierte un móvil en una retransmisión deportiva: cámara, marcador en directo, repeticiones y gráficos del partido, emitidos a YouTube, Facebook, Twitch o cualquier servidor RTMP. Gratis para empezar, sin anuncios. En Google Play y en la App Store.
+
+- [Inicio](https://www.calypso-app.es/es)
+- [Cómo retransmitir un partido de fútbol desde el móvil, con marcador](https://www.calypso-app.es/es/retransmitir-partido-futbol)
+- [Cómo retransmitir un partido de pádel desde el móvil, con marcador](https://www.calypso-app.es/es/retransmitir-partido-padel)
+- [Cómo retransmitir un partido de baloncesto desde el móvil, con marcador](https://www.calypso-app.es/es/retransmitir-partido-baloncesto)
+- [Cómo añadir un marcador en directo a PRISM Live Studio](https://www.calypso-app.es/es/marcador-en-prism)
+- [Calypso vs PRISM Live Studio](https://www.calypso-app.es/es/calypso-vs-prism)
+- [Calypso vs CameraFi Live](https://www.calypso-app.es/es/calypso-vs-camerafi)
+- [Guías](https://www.calypso-app.es/es/guias)
+- [Tutoriales en vídeo](https://www.calypso-app.es/es/tutoriales)

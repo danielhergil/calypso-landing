@@ -1,6 +1,13 @@
 import React from 'react';
 import { ArrowLeft, Check, Minus } from 'lucide-react';
 import { StoreButtons } from './ui';
+import { useLang } from '../lang';
+import { href } from '../routes';
+
+const TEXT = {
+  en: { back: 'Back to home', feature: 'Feature', why: 'Why clubs pick Calypso', when: (r: string) => `When ${r} fits better`, vs: (r: string) => `Calypso vs ${r}`, free: 'Free to install. Pro and Max are bought inside the app.' },
+  es: { back: 'Volver al inicio', feature: 'Característica', why: 'Por qué los clubes eligen Calypso', when: (r: string) => `Cuándo encaja mejor ${r}`, vs: (r: string) => `Calypso vs ${r}`, free: 'Gratis para instalar. Pro y Max se compran dentro de la app.' },
+};
 
 // Plantilla común de las páginas «Calypso vs …». Cada página solo pone sus datos.
 export type Cell = { text: string; good?: boolean };
@@ -35,18 +42,21 @@ const Versus = ({
   whenRival: string[];
   campaign: string;
   footnote: string;
-}) => (
+}) => {
+  const lang = useLang();
+  const t = TEXT[lang];
+  return (
   <div className="min-h-[100dvh] bg-ink-900 text-white">
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
       <a
-        href="/"
+        href={href('home', lang)}
         className="mb-8 inline-flex items-center space-x-2 text-fg-muted transition-colors duration-200 hover:text-white"
       >
         <ArrowLeft size={18} />
-        <span>Back to home</span>
+        <span>{t.back}</span>
       </a>
 
-      <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">Calypso vs {rival}</h1>
+      <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">{t.vs(rival)}</h1>
       <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-fg-muted">{intro}</p>
 
       <div className="mt-10 overflow-x-auto rounded-card border border-white/[0.07]">
@@ -54,7 +64,7 @@ const Versus = ({
           <thead className="bg-ink-800 text-fg">
             <tr>
               <th scope="col" className="p-4 font-semibold">
-                <span className="sr-only">Feature</span>
+                <span className="sr-only">{t.feature}</span>
               </th>
               <th scope="col" className="p-4 font-semibold">Calypso</th>
               <th scope="col" className="p-4 font-semibold">{rival}</th>
@@ -80,7 +90,7 @@ const Versus = ({
 
       <div className="mt-12 grid gap-8 sm:grid-cols-2">
         <section>
-          <h2 className="font-heading text-2xl font-bold">Why clubs pick Calypso</h2>
+          <h2 className="font-heading text-2xl font-bold">{t.why}</h2>
           <ul className="mt-4 space-y-3 leading-relaxed text-fg-muted">
             {whyCalypso.map((item) => (
               <li key={item}>{item}</li>
@@ -88,7 +98,7 @@ const Versus = ({
           </ul>
         </section>
         <section>
-          <h2 className="font-heading text-2xl font-bold">When {rival} fits better</h2>
+          <h2 className="font-heading text-2xl font-bold">{t.when(rival)}</h2>
           <ul className="mt-4 space-y-3 leading-relaxed text-fg-muted">
             {whenRival.map((item) => (
               <li key={item}>{item}</li>
@@ -99,12 +109,13 @@ const Versus = ({
 
       <div className="mt-12 flex flex-col items-start gap-4">
         <StoreButtons campaign={campaign} />
-        <p className="text-sm text-fg-faint">Free to install. Pro and Max are bought inside the app.</p>
+        <p className="text-sm text-fg-faint">{t.free}</p>
       </div>
 
       <p className="mt-12 text-xs leading-relaxed text-fg-faint">{footnote}</p>
     </div>
   </div>
-);
+  );
+};
 
 export default Versus;
