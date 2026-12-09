@@ -57,28 +57,52 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Structured Data (JSON-LD). Si cambian los precios, también Pricing.tsx y Faq.tsx. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "MobileApplication",
       "name": "Calypso",
+      "alternateName": "Calypso: Sports Live Streaming",
+      "url": "https://www.calypso-app.es/",
       "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Android",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "description": "Professional sports streaming app for Android. Stream to YouTube and Twitch in HD quality from your mobile device.",
+      "operatingSystem": "Android, iOS",
+      "inLanguage": "en",
+      "image": "https://www.calypso-app.es/og-preview.jpg",
+      "description": "Calypso turns one phone into a sports broadcast: camera, live scoreboard, replays and match graphics, streamed to YouTube, Facebook, Twitch or any RTMP server. Free to start, no ads.",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.danihg.calypso",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.danihg.calypso",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro (monthly)",
+          "price": "5.99",
+          "priceCurrency": "EUR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Max (monthly)",
+          "price": "12.99",
+          "priceCurrency": "EUR"
+        }
+      ],
       "featureList": [
-        "HD Live Streaming",
-        "YouTube Integration",
-        "Twitch Integration",
-        "Team Management",
-        "Live Scores",
-        "Multi-platform Broadcasting"
-      ]
+        "Live scoreboard for football, futsal, basketball, handball, volleyball, tennis, padel and roller hockey",
+        "Stream over RTMP/RTMPS to YouTube, Facebook, Twitch and more",
+        "Teams with badges and lineups",
+        "Replays and clips",
+        "Sponsor logos on the stream",
+        "Local recording"
+      ],
+      "publisher": {
+        "@id": "https://www.calypso-app.es/#org"
+      }
     }
     </script>
 
@@ -86,12 +110,13 @@
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": "https://www.calypso-app.es/#org",
       "name": "Calypso",
-      "url": "https://www.calypso-app.es",
+      "url": "https://www.calypso-app.es/",
       "logo": "https://www.calypso-app.es/shots/logo.png",
       "sameAs": [
-        "https://twitter.com/calypso",
-        "https://facebook.com/calypso"
+        "https://play.google.com/store/apps/details?id=com.danihg.calypso",
+        "https://apps.apple.com/app/id6826789436"
       ]
     }
     </script>
@@ -101,11 +126,9 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Calypso",
-      "url": "https://www.calypso-app.es",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.calypso-app.es/?s={search_term_string}",
-        "query-input": "required name=search_term_string"
+      "url": "https://www.calypso-app.es/",
+      "publisher": {
+        "@id": "https://www.calypso-app.es/#org"
       }
     }
     </script>
