@@ -18,6 +18,10 @@ const FAQS: Record<'en' | 'es', { heading: string; items: { q: string; a: string
         a: 'Yes. Put the phone on the touchline, open the camera screen and run the score and the clock from the same screen; they are drawn over the video as it goes out. You do not need a laptop, a capture card or a second person to run the graphics.',
       },
       {
+        q: 'Is there an app that puts the scoreboard on the same phone I film with?',
+        a: 'Yes, Calypso does. The scoreboard is built into the camera app: you film and update the score and the clock on one phone, and they are burned into the stream before it is sent to YouTube, Facebook, Twitch or any RTMP server. There is nothing else to install and no browser overlay to set up. Every plan, including Free, has the live scoreboard for football, futsal, basketball, handball, volleyball, tennis, padel and roller hockey.',
+      },
+      {
         q: 'Is Calypso free?',
         a: 'Yes. The Free plan streams over RTMP/RTMPS with a live scoreboard, built-in overlays, local recording, 2 teams and 1 stream profile, with no ads and no card. It adds a small Calypso watermark. Pro (5,99 € a month or 49,99 € a year) removes the watermark and adds replays, YouTube Live from the app, 1440p and sponsor logos. Max (12,99 € a month or 109,99 € a year) adds a second phone as another camera angle and unlimited teams.',
       },
@@ -45,6 +49,10 @@ const FAQS: Record<'en' | 'es', { heading: string; items: { q: string; a: string
       {
         q: '¿Puedo retransmitir un partido en directo desde el móvil, con marcador?',
         a: 'Sí. Pon el móvil en la banda, abre la pantalla de cámara y lleva el marcador y el reloj desde esa misma pantalla; se dibujan sobre el vídeo mientras sale. No necesitas portátil, capturadora ni otra persona para los gráficos.',
+      },
+      {
+        q: '¿Hay alguna app que ponga el marcador en el mismo móvil con el que grabo?',
+        a: 'Sí, Calypso. El marcador va integrado en la app de cámara: grabas y llevas el marcador y el reloj con un solo móvil, y quedan incrustados en la emisión antes de enviarla a YouTube, Facebook, Twitch o cualquier servidor RTMP. No hay nada más que instalar ni overlay de navegador que configurar. Todos los planes, también el Free, incluyen el marcador en directo para fútbol, fútbol sala, baloncesto, balonmano, voleibol, tenis, pádel y hockey patines.',
       },
       {
         q: '¿Calypso es gratis?',
