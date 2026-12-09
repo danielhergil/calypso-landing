@@ -99,12 +99,12 @@ const PLANS: Record<'en' | 'es', Plan[]> = {
 const HEAD = {
   en: {
     heading: 'Free to go live. Pro when it\u2019s your club on screen.',
-    sub: 'Free streams anywhere with no ads. Pro removes the Calypso watermark and adds replays, YouTube Live and more. Paid plans are bought inside the Android app.',
+    sub: 'Free streams anywhere with no ads. Pro removes the Calypso watermark and adds replays, YouTube Live and more. Paid plans are bought inside the app. Some Pro and Max features, like the remote camera and sponsor logos, may differ between Android and iOS: check each store listing.',
     rec: 'Recommended', manage: 'Manage subscription on Google Play',
   },
   es: {
     heading: 'Gratis para salir en directo. Pro cuando sea tu club el que sale.',
-    sub: 'Free emite donde quieras y sin anuncios. Pro quita la marca de agua de Calypso y añade repeticiones, YouTube Live y más. Los planes de pago se compran dentro de la app de Android.',
+    sub: 'Free emite donde quieras y sin anuncios. Pro quita la marca de agua de Calypso y añade repeticiones, YouTube Live y más. Los planes de pago se compran dentro de la app. Algunas funciones de Pro y Max, como la cámara remota y los logos de patrocinadores, pueden diferir entre Android e iOS: consulta cada ficha de la tienda.',
     rec: 'Recomendado', manage: 'Gestionar la suscripción en Google Play',
   },
 };
