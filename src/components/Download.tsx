@@ -1,7 +1,16 @@
 import React from 'react';
 import { StoreButtons, Reveal } from './ui';
+import { useLang } from '../lang';
+import { href } from '../routes';
+
+const COPY = {
+  en: { heading: 'Your next match, live.', sub: 'Free on Android and iPhone, no card. Upgrade only when your season needs more streams.', req: 'Android 6.0 and iOS 16 and up. By installing Calypso you accept the', terms: 'terms', and: 'and', privacy: 'privacy policy' },
+  es: { heading: 'Tu próximo partido, en directo.', sub: 'Gratis en Android y iPhone, sin tarjeta. Mejora solo cuando tu temporada necesite más emisiones.', req: 'Android 6.0 e iOS 16 o superior. Al instalar Calypso aceptas los', terms: 'términos', and: 'y la', privacy: 'política de privacidad' },
+};
 
 const Download = () => {
+  const lang = useLang();
+  const c = COPY[lang];
   return (
     <section id="download" className="relative overflow-hidden" aria-labelledby="download-heading">
       <img
@@ -23,22 +32,22 @@ const Download = () => {
             id="download-heading"
             className="mx-auto max-w-[14ch] font-heading text-4xl font-extrabold leading-[1.0] tracking-[-0.03em] sm:text-6xl lg:text-[5.25rem]"
           >
-            Your next match, live.
+            {c.heading}
           </h2>
           <p className="mx-auto mt-6 max-w-[44ch] text-lg leading-relaxed text-fg-muted">
-            Free on Android and iPhone, no card. Upgrade only when your season needs more streams.
+            {c.sub}
           </p>
           <div className="mt-9 flex justify-center">
             <StoreButtons campaign="download" />
           </div>
           <p className="mt-6 text-sm text-fg-faint">
-            Android 6.0 and iOS 16 and up. By installing Calypso you accept the{' '}
-            <a href="/terms" className="underline underline-offset-4 transition-colors hover:text-fg">
-              terms
+            {c.req}{' '}
+            <a href={href('terms', lang)} className="underline underline-offset-4 transition-colors hover:text-fg">
+              {c.terms}
             </a>{' '}
-            and{' '}
-            <a href="/privacy" className="underline underline-offset-4 transition-colors hover:text-fg">
-              privacy policy
+            {c.and}{' '}
+            <a href={href('privacy', lang)} className="underline underline-offset-4 transition-colors hover:text-fg">
+              {c.privacy}
             </a>
             .
           </p>

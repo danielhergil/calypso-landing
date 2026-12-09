@@ -1,43 +1,35 @@
 import React from 'react';
 import { Reveal } from './ui';
+import { useLang } from '../lang';
 
 type Cell =
   | { kind: 'photo'; title: string; body: string; src: string; alt: string }
   | { kind: 'text'; title: string; body: string; stat: string; statLabel: string };
 
 // Two photographs shot at 4:3 and shown at 4:3, two typographic tiles.
-const CELLS: Cell[] = [
-  {
-    kind: 'photo',
-    title: 'Teams with badges',
-    body: 'Save crests, squads and lineups once. They are waiting the next time you go live.',
-    src: '/shots/feat-badges.webp',
-    alt: 'Football shirts hanging in a dark dressing room, crests catching the light',
+const COPY: Record<'en' | 'es', { heading: string; cells: Cell[] }> = {
+  en: {
+    heading: 'Set up once. Go live all season.',
+    cells: [
+      { kind: 'photo', title: 'Teams with badges', body: 'Save crests, squads and lineups once. They are waiting the next time you go live.', src: '/shots/feat-badges.webp', alt: 'Football shirts hanging in a dark dressing room, crests catching the light' },
+      { kind: 'text', title: 'Your quality, your call', body: 'Set the resolution, bitrate and frame rate the venue can actually carry.', stat: '1080p', statLabel: 'default, at 30fps' },
+      { kind: 'text', title: 'Stream keys, organized', body: 'Create, rename and copy keys in the app. No hunting through a studio dashboard.', stat: 'RTMP', statLabel: 'any destination' },
+      { kind: 'photo', title: 'Schedule from the bench', body: 'Title, time, privacy and thumbnail. The stream is waiting when the whistle goes.', src: '/shots/feat-bench.webp', alt: 'A coach on a bench beside a floodlit pitch at dusk, phone resting next to them' },
+    ],
   },
-  {
-    kind: 'text',
-    title: 'Your quality, your call',
-    body: 'Set the resolution, bitrate and frame rate the venue can actually carry.',
-    stat: '1080p',
-    statLabel: 'default, at 30fps',
+  es: {
+    heading: 'Configúralo una vez. Emite toda la temporada.',
+    cells: [
+      { kind: 'photo', title: 'Equipos con escudos', body: 'Guarda escudos, plantillas y alineaciones una sola vez. Te esperan la próxima vez que emitas.', src: '/shots/feat-badges.webp', alt: 'Camisetas de fútbol colgadas en un vestuario oscuro, con los escudos iluminados' },
+      { kind: 'text', title: 'Tu calidad, tú decides', body: 'Elige la resolución, el bitrate y los fps que el campo pueda aguantar.', stat: '1080p', statLabel: 'por defecto, a 30 fps' },
+      { kind: 'text', title: 'Claves de emisión, ordenadas', body: 'Crea, renombra y copia claves desde la app. Sin buscar en el panel de un estudio.', stat: 'RTMP', statLabel: 'cualquier destino' },
+      { kind: 'photo', title: 'Prográmalo desde el banquillo', body: 'Título, hora, privacidad y miniatura. El directo te espera cuando suene el pitido.', src: '/shots/feat-bench.webp', alt: 'Un entrenador en un banquillo junto a un campo iluminado al atardecer, con el móvil a su lado' },
+    ],
   },
-  {
-    kind: 'text',
-    title: 'Stream keys, organized',
-    body: 'Create, rename and copy keys in the app. No hunting through a studio dashboard.',
-    stat: 'RTMP',
-    statLabel: 'any destination',
-  },
-  {
-    kind: 'photo',
-    title: 'Schedule from the bench',
-    body: 'Title, time, privacy and thumbnail. The stream is waiting when the whistle goes.',
-    src: '/shots/feat-bench.webp',
-    alt: 'A coach on a bench beside a floodlit pitch at dusk, phone resting next to them',
-  },
-];
+};
 
 const Features = () => {
+  const { heading, cells } = COPY[useLang()];
   return (
     <section id="features" className="py-20 lg:py-28" aria-labelledby="features-heading">
       <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-10">
@@ -46,12 +38,12 @@ const Features = () => {
             id="features-heading"
             className="max-w-[18ch] font-heading text-4xl font-extrabold leading-[1.02] tracking-[-0.025em] sm:text-5xl lg:text-6xl"
           >
-            Set up once. Go live all season.
+            {heading}
           </h2>
         </Reveal>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:gap-5">
-          {CELLS.map((cell, i) =>
+          {cells.map((cell, i) =>
             cell.kind === 'photo' ? (
               <Reveal
                 key={cell.title}
