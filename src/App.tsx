@@ -7,6 +7,7 @@ import Production from './components/Production';
 import VideoSection from './components/VideoSection';
 import Screenshots from './components/Screenshots';
 import Pricing from './components/Pricing';
+import Faq from './components/Faq';
 import Wishlist from './components/Wishlist';
 import Download from './components/Download';
 import Footer from './components/Footer';
@@ -131,6 +132,7 @@ function App() {
         <VideoSection />
         <Screenshots />
         <Pricing />
+        <Faq />
         <Wishlist />
         <Download />
       </main>

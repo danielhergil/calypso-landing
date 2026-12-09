@@ -1,0 +1,30 @@
+# Calypso
+
+> Calypso is a phone app that turns one phone into a sports broadcast: camera, live scoreboard, replays and match graphics, streamed to YouTube, Facebook, Twitch or any RTMP server. Free to start, no ads. Available on Google Play and the App Store.
+
+Key facts:
+- Scoreboard for football, futsal, basketball, handball, volleyball, tennis, padel and roller hockey.
+- Free plan: RTMP/RTMPS streaming, live scoreboard, built-in overlays, local recording, 2 teams, 1 stream profile, small Calypso watermark, no ads.
+- Pro (5,99 EUR/month or 49,99 EUR/year): no watermark, replays, YouTube Live from the app, 1440p/H265, Arena and HUD overlay styles, up to 4 sponsor logos, 5 teams.
+- Max (12,99 EUR/month or 109,99 EUR/year): everything in Pro, a second phone as another camera angle, up to 12 sponsor logos, unlimited teams.
+- Paid plans are bought inside the app.
+
+## Guides
+- [How to live stream a football match from your phone, with a scoreboard](https://www.calypso-app.es/stream-football-match)
+- [How to live stream a padel match from your phone, with a scoreboard](https://www.calypso-app.es/stream-padel-match)
+- [How to live stream a basketball game from your phone, with a scoreboard](https://www.calypso-app.es/stream-basketball-game)
+- [How to add a live scoreboard to PRISM Live Studio](https://www.calypso-app.es/prism-scoreboard)
+- [All guides](https://www.calypso-app.es/guides)
+
+## Comparisons
+- [Calypso vs PRISM Live Studio](https://www.calypso-app.es/vs-prism)
+- [Calypso vs CameraFi Live](https://www.calypso-app.es/vs-camerafi)
+
+## Learn the app
+- [Video tutorials](https://www.calypso-app.es/tutorials)
+
+## Optional
+- [Privacy policy](https://www.calypso-app.es/privacy)
+- [Terms of service](https://www.calypso-app.es/terms)
+- [Google Play](https://play.google.com/store/apps/details?id=com.danihg.calypso)
+- [App Store](https://apps.apple.com/app/id6826789436)

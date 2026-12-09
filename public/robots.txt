@@ -1,19 +1,27 @@
-# Calypso Sports Streaming App - robots.txt
+# Calypso, calypso-app.es
 User-agent: *
 Allow: /
 
-# Disallow admin or private areas (if any)
-# Disallow: /admin/
+# Buscadores de IA y sus rastreadores de respuestas: permitidos a propósito.
+User-agent: GPTBot
+Allow: /
 
-# Sitemap location
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://www.calypso-app.es/sitemap.xml
-
-# Common crawlers
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Slurp
-Allow: /

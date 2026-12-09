@@ -1,4 +1,4 @@
-// Después de `vite build`: escribe /privacy, /terms, /vs-camerafi, /vs-prism las guías y los tutoriales como HTML ya renderizado.
+// Después de `vite build`: escribe la home y /privacy, /terms, /vs-camerafi, /vs-prism las guías y los tutoriales como HTML ya renderizado.
 // Los revisores de Google (YouTube API Services) y cualquier crawler sin JavaScript
 // veían solo el <div id="root"> vacío de la SPA. El texto sale de los mismos
 // componentes, así que no hay una segunda copia que mantener.
@@ -8,6 +8,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 const pages = [
+  // La home entera (App ya trae cabecera, pie y fondo): sin esto un crawler sin JavaScript solo ve el <div id="root"> vacío.
+  { file: 'index.html', component: '/src/App.tsx', home: true, path: '/', mustContain: 'Questions, answered' },
   { file: 'guides.html', component: '/src/components/Guides.tsx', title: 'Guides', path: '/guides', mustContain: 'vs-prism',
     description: 'Guides to stream football, basketball and padel from your phone with a scoreboard, and how Calypso compares with PRISM and CameraFi.' },
   { file: 'tutorials.html', component: '/src/components/Tutorials.tsx', title: 'Video tutorials', path: '/tutorials', mustContain: 'one minute at a time',
@@ -34,13 +36,37 @@ try {
   for (const page of pages) {
     const { default: Page } = await vite.ssrLoadModule(page.component);
     const body = renderToStaticMarkup(
-      createElement('div', { className: 'min-h-[100dvh] bg-ink-900 text-fg' }, createElement(Page), createElement(Footer))
+      page.home
+        ? createElement(Page)
+        : createElement('div', { className: 'min-h-[100dvh] bg-ink-900 text-fg' }, createElement(Page), createElement(Footer))
     );
-    const html = shell
-      .replace(/<title>[^<]*<\/title>/, `<title>${page.title} | Calypso</title>`)
-      .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="https://www.calypso-app.es${page.path}"`)
-      .replace(/<meta name="description" content="[^"]*"/, (m) => (page.description ? `<meta name="description" content="${page.description}"` : m))
-      .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+    const url = `https://www.calypso-app.es${page.path}`;
+    let html = shell;
+    if (!page.home) {
+      // Etiquetas por página: sin esto todas llevaban el título, la URL y la descripción de Open Graph de la home.
+      const meta = page.description;
+      html = html
+        .replace(/<title>[^<]*<\/title>/, `<title>${page.title} | Calypso</title>`)
+        .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`)
+        .replace(/<meta name="description" content="[^"]*"/, (m) => (meta ? `<meta name="description" content="${meta}"` : m))
+        .replace(/<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${url}"`)
+        .replace(/<meta property="og:title" content="[^"]*"/, `<meta property="og:title" content="${page.title} | Calypso"`)
+        .replace(/<meta property="og:description" content="[^"]*"/, (m) => (meta ? `<meta property="og:description" content="${meta}"` : m))
+        .replace(/<meta name="twitter:url" content="[^"]*"/, `<meta name="twitter:url" content="${url}"`)
+        .replace(/<meta name="twitter:title" content="[^"]*"/, `<meta name="twitter:title" content="${page.title} | Calypso"`)
+        .replace(/<meta name="twitter:description" content="[^"]*"/, (m) => (meta ? `<meta name="twitter:description" content="${meta}"` : m));
+      const crumbs = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Calypso', item: 'https://www.calypso-app.es/' },
+          { '@type': 'ListItem', position: 2, name: page.title, item: url },
+        ],
+      };
+      html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(crumbs)}</script>
+  </head>`);
+    }
+    html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
     if (!body.includes(page.mustContain)) throw new Error(`${page.file}: el render no contiene «${page.mustContain}»`);
     await writeFile(`dist/${page.file}`, html);
     console.log(`prerender: dist/${page.file}`);

@@ -48,6 +48,7 @@ const PLANS: Plan[] = [
       { label: 'USB camera and video file as a source', included: true },
       { label: '1440p and H265', included: true },
       { label: 'Arena and HUD overlay styles', included: true },
+      { label: 'Sponsor logos on the stream (up to 4)', included: true },
       { label: '5 teams and 5 stream profiles', included: true },
     ],
     cta: 'Get Pro in the app',
@@ -64,6 +65,7 @@ const PLANS: Plan[] = [
     rows: [
       { label: 'Everything in Pro', included: true },
       { label: 'Remote camera: a second phone as another angle', included: true },
+      { label: 'Up to 12 sponsor logos on the stream', included: true },
       { label: 'Unlimited teams and stream profiles', included: true },
     ],
     cta: 'Get Max in the app',
