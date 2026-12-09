@@ -1,6 +1,13 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { StoreButtons } from './ui';
+import { useLang } from '../lang';
+import { href } from '../routes';
+
+const TEXT = {
+  en: { back: 'Back to home', free: 'Free to install. Pro and Max are bought inside the app.' },
+  es: { back: 'Volver al inicio', free: 'Gratis para instalar. Pro y Max se compran dentro de la app.' },
+};
 
 // Piezas comunes de las guías (/prism-scoreboard, /stream-football-match…). Cada guía solo pone su texto.
 type Children = { children: React.ReactNode };
@@ -43,15 +50,18 @@ const Guide = ({
   campaign,
   footnote,
   children,
-}: Children & { title: string; intro: React.ReactNode; campaign: string; footnote?: string }) => (
+}: Children & { title: string; intro: React.ReactNode; campaign: string; footnote?: string }) => {
+  const lang = useLang();
+  const t = TEXT[lang];
+  return (
   <div className="min-h-[100dvh] bg-ink-900 text-white">
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
       <a
-        href="/"
+        href={href('home', lang)}
         className="mb-8 inline-flex items-center space-x-2 text-fg-muted transition-colors duration-200 hover:text-white"
       >
         <ArrowLeft size={18} />
-        <span>Back to home</span>
+        <span>{t.back}</span>
       </a>
 
       <h1 className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
@@ -61,12 +71,13 @@ const Guide = ({
 
       <div className="mt-12 flex flex-col items-start gap-4">
         <StoreButtons campaign={campaign} />
-        <p className="text-sm text-fg-faint">Free to install. Pro and Max are bought inside the app.</p>
+        <p className="text-sm text-fg-faint">{t.free}</p>
       </div>
 
       {footnote && <p className="mt-12 text-xs leading-relaxed text-fg-faint">{footnote}</p>}
     </article>
   </div>
-);
+  );
+};
 
 export default Guide;

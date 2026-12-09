@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { PhoneFrame, StoreBadges } from './ui';
+import { useLang } from '../lang';
 
 // YouTube's icon has to be the official full-colour one, at least 20px tall (YouTube API Services
 // branding guidelines, III.F.2); the others use their brand colours so the row stays consistent.
@@ -20,7 +21,29 @@ const YouTubeIcon = () => (
   </svg>
 );
 
+const COPY = {
+  en: {
+    aria: 'Calypso, live sports streaming from your phone',
+    h1a: 'Your match.', h1b: 'Your broadcast.',
+    sub: 'Camera, scoreboard and live stream in one app. One phone on the touchline, no laptop, no crew.',
+    demo: 'Watch demo',
+    phone: '/shots/app-home.webp',
+    phoneAlt: 'The Calypso home screen, ready to start a broadcast',
+    platformsAria: 'Supported streaming platforms', goesLive: 'Goes live on', andRtmp: 'and any RTMP server',
+  },
+  es: {
+    aria: 'Calypso, retransmisión deportiva en directo desde tu móvil',
+    h1a: 'Retransmite tu partido.', h1b: 'Solo con tu móvil.',
+    sub: 'Cámara, marcador y directo en una sola app. Un móvil en la banda, sin portátil ni equipo de producción.',
+    demo: 'Ver demo',
+    phone: '/shots/app-home-es.webp',
+    phoneAlt: 'La pantalla de inicio de Calypso, lista para empezar una retransmisión',
+    platformsAria: 'Plataformas de directo compatibles', goesLive: 'Emite en', andRtmp: 'y cualquier servidor RTMP',
+  },
+};
+
 const Hero = () => {
+  const c = COPY[useLang()];
   const reduced = useReducedMotion();
 
   const scrollToVideo = () => {
@@ -40,7 +63,7 @@ const Hero = () => {
     <>
       <section
         className="relative isolate overflow-hidden pt-24 lg:min-h-[100dvh]"
-        aria-label="Calypso, live sports streaming from your phone"
+        aria-label={c.aria}
       >
         {/* Each viewport gets the photograph shot for its shape: 3:4 on phones,
             3:2 on desktop. Nothing is squeezed into the wrong frame. */}
@@ -63,13 +86,13 @@ const Hero = () => {
               {...rise(0.05)}
               className="font-heading text-[2.9rem] font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-[5.25rem]"
             >
-              Your match.
+              {c.h1a}
               <br />
-              <span className="text-brand">Your broadcast.</span>
+              <span className="text-brand">{c.h1b}</span>
             </motion.h1>
 
             <motion.p {...rise(0.16)} className="mt-7 max-w-[44ch] text-lg leading-relaxed text-fg-muted lg:text-xl">
-              Camera, scoreboard and live stream in one app. One phone on the touchline, no laptop, no crew.
+              {c.sub}
             </motion.p>
 
             <motion.div {...rise(0.28)} className="mt-10 flex flex-col items-start gap-3">
@@ -79,7 +102,7 @@ const Hero = () => {
                 className="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 px-7 py-4 text-base font-semibold text-fg backdrop-blur-sm transition-colors duration-200 hover:border-white/40 active:translate-y-[1px]"
               >
                 <Play size={17} className="fill-brand text-brand" />
-                Watch demo
+                {c.demo}
               </button>
             </motion.div>
           </div>
@@ -99,8 +122,8 @@ const Hero = () => {
               className="absolute -inset-14 -z-10 rounded-full bg-brand/20 blur-[110px]"
             />
             <PhoneFrame
-              src="/shots/app-home.webp"
-              alt="The Calypso home screen, ready to start a broadcast"
+              src={c.phone}
+              alt={c.phoneAlt}
               priority
               className="w-full lg:h-full lg:w-auto"
             />
@@ -109,9 +132,9 @@ const Hero = () => {
       </section>
 
       {/* Logo wall sits under the hero, never inside it. */}
-      <section className="border-y border-white/[0.07] bg-ink-800/50" aria-label="Supported streaming platforms">
+      <section className="border-y border-white/[0.07] bg-ink-800/50" aria-label={c.platformsAria}>
         <div className="mx-auto flex max-w-page flex-col items-center gap-5 px-4 py-7 sm:flex-row sm:justify-center sm:gap-12 sm:px-6 lg:px-10">
-          <p className="text-sm text-fg-faint">Goes live on</p>
+          <p className="text-sm text-fg-faint">{c.goesLive}</p>
           <ul className="flex items-center gap-10">
             <li>
               <YouTubeIcon />
@@ -127,7 +150,7 @@ const Hero = () => {
               </li>
             ))}
           </ul>
-          <p className="text-sm text-fg-faint">and any RTMP server</p>
+          <p className="text-sm text-fg-faint">{c.andRtmp}</p>
         </div>
       </section>
     </>

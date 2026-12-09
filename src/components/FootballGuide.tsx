@@ -1,16 +1,17 @@
 import React from 'react';
 import Guide, { B, Bullets, H2, P, Steps } from './Guide';
+import { useLang } from '../lang';
 
 // Guía para «emitir un partido de fútbol con marcador desde el móvil». Los pasos de Calypso siguen
 // docs/FASE4_DEPORTE_PRIMERO.md (marcador de fútbol, crono y partes) en calypso-rootencoder.
 // Requisitos de YouTube: ayuda de YouTube y guías públicas, consultadas el 20-oct-2026.
 
-const FootballGuide = () => (
+const FootballGuideEn = () => (
   <Guide
     title="How to live stream a football match from your phone, with a scoreboard"
     intro={
       <>
-        One Android phone is enough to put your team&rsquo;s match on YouTube, Facebook or Twitch with the score and
+        One phone is enough to put your team&rsquo;s match on YouTube, Facebook or Twitch with the score and
         the clock on screen, the way TV does it. This guide covers what you need, where to put the phone and how to
         run the scoreboard during the match with Calypso.
       </>
@@ -21,7 +22,7 @@ const FootballGuide = () => (
     <Bullets
       items={[
         <>
-          <B>An Android phone</B> with a good camera. It doesn&rsquo;t have to be new: what matters more is a steady
+          <B>A phone</B> with a good camera. It doesn&rsquo;t have to be new: what matters more is a steady
           shot and a stable connection.
         </>,
         <>
@@ -117,5 +118,121 @@ const FootballGuide = () => (
     </P>
   </Guide>
 );
+
+const FootballGuideEs = () => (
+  <Guide
+    title="Cómo retransmitir un partido de fútbol desde el móvil, con marcador"
+    intro={
+      <>
+        Un solo móvil basta para poner el partido de tu equipo en YouTube, Facebook o Twitch con el marcador y el
+        reloj en pantalla, como en la tele. Esta guía explica qué necesitas, dónde colocar el móvil y cómo llevar el
+        marcador durante el partido con Calypso.
+      </>
+    }
+    campaign="guide-football"
+  >
+    <H2>Qué necesitas</H2>
+    <Bullets
+      items={[
+        <>
+          <B>Un móvil</B> con buena cámara. No hace falta que sea nuevo: importa más un plano estable y una conexión
+          estable.
+        </>,
+        <>
+          <B>Un trípode o una pinza</B> para sujetarlo quieto y lo más alto posible. Un campo de fútbol es ancho, y
+          un ángulo alto enseña la forma del juego.
+        </>,
+        <>
+          <B>Una batería externa.</B> Retransmitir un partido entero gasta mucha batería, y además el móvil se
+          calienta.
+        </>,
+        <>
+          <B>Una buena conexión de subida</B> en el campo, con datos móviles o wifi. Haz una prueba de velocidad
+          donde vayas a grabar, no en casa: lo que cuenta es la subida, no la bajada.
+        </>,
+        <>
+          <B>Un canal donde emitir.</B> En YouTube, hay que activar los directos una vez y puede tardar hasta 24
+          horas, así que hazlo un día antes. Emitir desde el móvil con la app de YouTube exige 50 suscriptores;
+          emitir con una clave de emisión, como hace Calypso, no.
+        </>,
+      ]}
+    />
+
+    <H2>Dónde poner el móvil</H2>
+    <Bullets
+      items={[
+        'En la línea de medio campo, lo más alto posible: una grada, un balcón o un trípode alto detrás de la valla.',
+        'En horizontal, encuadrando más o menos la mitad del campo, y sigue el balón girando el móvil en lugar de hacer zoom adelante y atrás.',
+        'Con el sol a tu espalda, no delante del objetivo, sobre todo en partidos de tarde.',
+        'Lejos del público si puedes: la gente que se pone de pie delante del móvil es el problema más habitual.',
+      ]}
+    />
+
+    <H2>Prepara la emisión en Calypso</H2>
+    <Steps
+      items={[
+        <>
+          Instala Calypso e indícale <B>dónde emites</B>: YouTube, Facebook, Twitch o cualquier servidor RTMP. Pega
+          la clave de emisión una vez y Calypso la guarda. Con Pro, YouTube se conecta con un toque y sin clave.
+        </>,
+        <>
+          Añade los dos <B>equipos</B> con sus escudos y jugadores. Solo lo haces una vez por equipo, y es lo que
+          rellena el marcador y la alineación.
+        </>,
+        <>
+          Abre <B>Ajustes de overlays</B> y elige <B>Fútbol</B> como deporte. Para fútbol sala, elige{' '}
+          <B>Futsal</B>, que además cuenta las faltas acumuladas.
+        </>,
+        <>
+          Elige el equipo local y el visitante y un <B>estilo</B> para el marcador. Puedes enseñar la alineación
+          inicial antes del saque inicial.
+        </>,
+        <>
+          Sal en directo unos minutos antes del saque inicial, para comprobar en otro móvil que la emisión se ve y se
+          oye bien.
+        </>,
+      ]}
+    />
+
+    <H2>Durante el partido</H2>
+    <Bullets
+      items={[
+        <>
+          <B>Goles:</B> un botón por equipo en la pantalla de cámara. El marcador se actualiza en la emisión al
+          instante, sin salir de la cámara.
+        </>,
+        <>
+          <B>El reloj:</B> corre dentro del marcador. Un toque lo arranca o lo pausa, y <B>↺</B> lo devuelve a cero.
+          Con una pulsación larga puedes poner una cuenta atrás, para torneos con partes más cortas.
+        </>,
+        <>
+          <B>Partes:</B> pasa a la segunda parte con su botón; el reloj vuelve a cero, listo para la reanudación.
+        </>,
+        <>
+          <B>Repeticiones (Pro):</B> guarda un gol o una buena jugada y vuelve a enseñarla en la emisión.
+        </>,
+      ]}
+    />
+
+    <H2>Antes de cada partido</H2>
+    <Bullets
+      items={[
+        'Haz una emisión de prueba corta el día antes, con el mismo móvil y el mismo tipo de conexión.',
+        'Carga el móvil y la batería externa, y activa No molestar para que las llamadas no interrumpan la emisión.',
+        'Comprueba que los dos equipos están configurados, con sus escudos, y que elegiste Fútbol.',
+        'Si la subida en el campo es floja, baja la calidad de tu perfil de emisión a 720p: una emisión fluida es mejor que una nítida que se corta.',
+      ]}
+    />
+
+    <H2>Cuánto cuesta</H2>
+    <P>
+      Calypso es gratis de instalar y emitir es gratis, sin anuncios. Las emisiones gratuitas llevan una pequeña
+      marca de Calypso en una esquina. Pro la quita y añade repeticiones y YouTube con un toque por 5,99 € al mes o
+      49,99 € al año.
+    </P>
+  </Guide>
+);
+
+const FootballGuide = () => (useLang() === 'es' ? <FootballGuideEs /> : <FootballGuideEn />);
 
 export default FootballGuide;

@@ -3,8 +3,15 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { doc, setDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { Reveal } from './ui';
+import { useLang } from '../lang';
+
+const COPY = {
+  en: { invalid: 'Please enter a valid email address.', ok: "You're on the list. We'll write when something worth knowing ships.", err: 'Something went wrong. Please try again.', heading: 'Hear about new features first.', sub: 'Occasional email when a feature lands. No newsletter, no partners, unsubscribe in one click.', label: 'Email address', placeholder: 'you@club.com', loading: 'Signing up', cta: 'Notify me' },
+  es: { invalid: 'Escribe una dirección de correo válida.', ok: 'Ya estás en la lista. Te escribiremos cuando salga algo que merezca la pena.', err: 'Algo ha ido mal. Inténtalo de nuevo.', heading: 'Entérate de las novedades el primero.', sub: 'Un correo de vez en cuando, cuando llega una función nueva. Sin boletín, sin socios, y te das de baja con un clic.', label: 'Correo electrónico', placeholder: 'tu@club.com', loading: 'Enviando', cta: 'Avísame' },
+};
 
 const Wishlist = () => {
+  const c = COPY[useLang()];
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
@@ -13,7 +20,7 @@ const Wishlist = () => {
     e.preventDefault();
     if (!email || !email.includes('@')) {
       setStatus('error');
-      setMessage('Please enter a valid email address.');
+      setMessage(c.invalid);
       return;
     }
 
@@ -27,11 +34,11 @@ const Wishlist = () => {
       });
 
       setStatus('success');
-      setMessage("You're on the list. We'll write when something worth knowing ships.");
+      setMessage(c.ok);
       setEmail('');
     } catch (error) {
       setStatus('error');
-      setMessage('Something went wrong. Please try again.');
+      setMessage(c.err);
       console.error('Error adding email to wishlist:', error);
     }
   };
@@ -41,10 +48,10 @@ const Wishlist = () => {
       <div className="mx-auto grid max-w-page items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-10">
         <Reveal>
           <h2 className="max-w-[18ch] font-heading text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl">
-            Hear about new features first.
+            {c.heading}
           </h2>
           <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-fg-muted">
-            Occasional email when a feature lands. No newsletter, no partners, unsubscribe in one click.
+            {c.sub}
           </p>
         </Reveal>
 
@@ -60,7 +67,7 @@ const Wishlist = () => {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2">
               <label htmlFor="wishlist-email" className="text-sm font-medium text-fg">
-                Email address
+                {c.label}
               </label>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <input
@@ -76,14 +83,14 @@ const Wishlist = () => {
                   className={`w-full rounded-full border bg-ink-900 px-5 py-3.5 text-base text-fg placeholder:text-fg-faint
                     focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-60
                     ${status === 'error' ? 'border-brand' : 'border-white/15'}`}
-                  placeholder="you@club.com"
+                  placeholder={c.placeholder}
                 />
                 <button
                   type="submit"
                   disabled={status === 'loading'}
                   className="shrink-0 rounded-full bg-brand px-7 py-3.5 text-base font-semibold text-white transition-colors duration-200 hover:bg-brand-light active:translate-y-[1px] disabled:opacity-60"
                 >
-                  {status === 'loading' ? 'Signing up' : 'Notify me'}
+                  {status === 'loading' ? c.loading : c.cta}
                 </button>
               </div>
 

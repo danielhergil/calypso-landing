@@ -2,15 +2,20 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { StoreButtons } from './ui';
+import LanguageSwitch from './LanguageSwitch';
+import { useLang } from '../lang';
+import { href } from '../routes';
 
-const NAV = [
-  { id: 'features', label: 'Features' },
-  { id: 'pricing', label: 'Pricing' },
-  { id: 'video', label: 'Demo' },
-  { id: 'download', label: 'Download' },
-];
+const COPY = {
+  en: { nav: ['Features', 'Pricing', 'Demo', 'Download'], tutorials: 'Tutorials', open: 'Open menu', close: 'Close menu' },
+  es: { nav: ['Funciones', 'Precios', 'Demo', 'Descargar'], tutorials: 'Tutoriales', open: 'Abrir menú', close: 'Cerrar menú' },
+};
+const NAV_IDS = ['features', 'pricing', 'video', 'download'];
 
 const Header = () => {
+  const lang = useLang();
+  const c = COPY[lang];
+  const NAV = NAV_IDS.map((id, i) => ({ id, label: c.nav[i] }));
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   // The hero already carries the download CTA, so the nav only shows its own
@@ -35,7 +40,7 @@ const Header = () => {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-page items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-10">
-        <a href="/" className="flex items-center gap-2.5">
+        <a href={href('home', lang)} className="flex items-center gap-2.5">
           <img src="/shots/logo.png" alt="Calypso" className="h-9 w-9 object-contain" />
           <span className="font-heading text-lg font-bold tracking-tight text-fg">Calypso</span>
         </a>
@@ -50,15 +55,16 @@ const Header = () => {
               {item.label}
             </button>
           ))}
-          <a href="/tutorials" className="text-sm text-fg-muted transition-colors duration-200 hover:text-fg">
-            Tutorials
+          <a href={href('tutorials', lang)} className="text-sm text-fg-muted transition-colors duration-200 hover:text-fg">
+            {c.tutorials}
           </a>
+          <LanguageSwitch />
           {showCta && <StoreButtons campaign="header" size="md" />}
         </nav>
 
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={isMenuOpen ? c.close : c.open}
           aria-expanded={isMenuOpen}
           className="rounded-full border border-white/15 p-2 text-fg md:hidden"
         >
@@ -84,11 +90,12 @@ const Header = () => {
               </button>
             ))}
             <a
-              href="/tutorials"
+              href={href('tutorials', lang)}
               className="block w-full rounded-card px-3 py-3 text-left text-base text-fg-muted hover:bg-white/5 hover:text-fg"
             >
-              Tutorials
+              {c.tutorials}
             </a>
+            <LanguageSwitch className="px-3 py-3 text-base" />
             <StoreButtons campaign="header-menu" size="md" className="mt-2 w-full" />
           </div>
         </motion.div>

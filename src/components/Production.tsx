@@ -1,33 +1,38 @@
 import React from 'react';
 import { Radio, Rewind, Save } from 'lucide-react';
 import { Reveal } from './ui';
+import { useLang } from '../lang';
 
-const POINTS = [
-  {
-    icon: Radio,
-    title: 'One tap to YouTube',
-    body: 'The broadcast starts on its own as soon as Calypso sends video, and survives a dropped connection.',
+const COPY = {
+  en: {
+    heading: 'One hand. The whole production.',
+    alt: 'Two hands holding a phone in landscape, filming a floodlit futsal match',
+    points: [
+      { icon: Radio, title: 'One tap to YouTube', body: 'The broadcast starts on its own as soon as Calypso sends video, and survives a dropped connection.' },
+      { icon: Rewind, title: 'Instant replays', body: 'Fire a replay from the camera screen while the match keeps running.' },
+      { icon: Save, title: 'Local recording', body: 'Keep a copy on the phone while you stream, or as a backup when the venue wifi gives up.' },
+    ],
   },
-  {
-    icon: Rewind,
-    title: 'Instant replays',
-    body: 'Fire a replay from the camera screen while the match keeps running.',
+  es: {
+    heading: 'Una mano. Toda la producción.',
+    alt: 'Dos manos sujetando un móvil en horizontal, grabando un partido de fútbol sala bajo los focos',
+    points: [
+      { icon: Radio, title: 'Un toque para YouTube', body: 'La emisión empieza sola en cuanto Calypso envía vídeo, y aguanta una caída de conexión.' },
+      { icon: Rewind, title: 'Repeticiones al instante', body: 'Lanza una repetición desde la pantalla de cámara mientras el partido sigue.' },
+      { icon: Save, title: 'Grabación local', body: 'Guarda una copia en el móvil mientras emites, o como respaldo cuando el wifi del campo se rinde.' },
+    ],
   },
-  {
-    icon: Save,
-    title: 'Local recording',
-    body: 'Keep a copy on the phone while you stream, or as a backup when the venue wifi gives up.',
-  },
-];
+};
 
 const Production = () => {
+  const c = COPY[useLang()];
   return (
     <section className="relative" aria-labelledby="production-heading">
       {/* Photographed at 16:9 and shown at 16:9 on every breakpoint. */}
       <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/9]">
         <img
           src="/shots/band-onehand.webp"
-          alt="Two hands holding a phone in landscape, filming a floodlit futsal match"
+          alt={c.alt}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
@@ -42,7 +47,7 @@ const Production = () => {
                 id="production-heading"
                 className="max-w-[13ch] font-heading text-4xl font-extrabold leading-[1.0] tracking-[-0.03em] sm:text-6xl lg:text-[5rem]"
               >
-                One hand. The whole production.
+                {c.heading}
               </h2>
             </Reveal>
           </div>
@@ -51,7 +56,7 @@ const Production = () => {
 
       <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-10">
         <ul className="grid gap-px overflow-hidden rounded-card border border-white/[0.07] bg-white/[0.07] sm:grid-cols-3">
-          {POINTS.map((point, i) => {
+          {c.points.map((point, i) => {
             const Icon = point.icon;
             return (
               <Reveal key={point.title} as="li" delay={i * 0.08} className="bg-ink-900 p-7 lg:p-9">

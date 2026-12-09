@@ -1,16 +1,17 @@
 import React from 'react';
 import Guide, { B, Bullets, H2, P, Steps } from './Guide';
+import { useLang } from '../lang';
 
 // Guía para «emitir un partido de baloncesto con marcador desde el móvil». Los pasos de Calypso siguen
 // docs/FASE4_DEPORTE_PRIMERO.md §11-13 en calypso-rootencoder: +1/+2/+3, faltas de equipo por cuarto,
 // 1Q-4Q y crono en cuenta atrás desde 10:00 (configurable con pulsación larga; ↺ vuelve al inicio).
 
-const BasketballGuide = () => (
+const BasketballGuideEn = () => (
   <Guide
     title="How to live stream a basketball game from your phone, with a scoreboard"
     intro={
       <>
-        One Android phone is enough to put your team&rsquo;s game on YouTube, Facebook or Twitch with the score, the
+        One phone is enough to put your team&rsquo;s game on YouTube, Facebook or Twitch with the score, the
         quarter, the team fouls and the game clock on screen. This guide covers what you need, where to put the
         phone and how to keep the scoreboard up to date with Calypso while the game is on.
       </>
@@ -21,7 +22,7 @@ const BasketballGuide = () => (
     <Bullets
       items={[
         <>
-          <B>An Android phone</B> and <B>a tripod or a clamp</B> for the stand railing.
+          <B>A phone</B> and <B>a tripod or a clamp</B> for the stand railing.
         </>,
         <>
           <B>A power bank.</B> Four quarters plus breaks is a long time to stream on one battery.
@@ -118,5 +119,123 @@ const BasketballGuide = () => (
     </P>
   </Guide>
 );
+
+const BasketballGuideEs = () => (
+  <Guide
+    title="Cómo retransmitir un partido de baloncesto desde el móvil, con marcador"
+    intro={
+      <>
+        Un solo móvil basta para poner el partido de tu equipo en YouTube, Facebook o Twitch con el marcador, el
+        cuarto, las faltas de equipo y el reloj del partido en pantalla. Esta guía explica qué necesitas, dónde
+        colocar el móvil y cómo mantener el marcador al día con Calypso mientras se juega.
+      </>
+    }
+    campaign="guide-basketball"
+  >
+    <H2>Qué necesitas</H2>
+    <Bullets
+      items={[
+        <>
+          <B>Un móvil</B> y <B>un trípode o una pinza</B> para la barandilla de la grada.
+        </>,
+        <>
+          <B>Una batería externa.</B> Cuatro cuartos más los descansos son mucho tiempo para emitir con una sola
+          batería.
+        </>,
+        <>
+          <B>Una buena conexión de subida</B> en el pabellón. Los pabellones suelen tener mala cobertura móvil: haz
+          una prueba de velocidad desde el sitio donde vayas a grabar, y pide el wifi al club si va mejor.
+        </>,
+        <>
+          <B>Un canal donde emitir.</B> En YouTube, hay que activar los directos una vez y puede tardar hasta 24
+          horas, así que hazlo un día antes. Emitir con una clave de emisión, como hace Calypso, no necesita los 50
+          suscriptores que pide la app de YouTube.
+        </>,
+      ]}
+    />
+
+    <H2>Dónde poner el móvil</H2>
+    <Bullets
+      items={[
+        'En la línea de medio campo y lo más alto que puedas, desde la grada o un balcón, en el lado contrario a los banquillos para que los jugadores no tapen la vista.',
+        'En horizontal, encuadrando unos dos tercios de la pista, y sigue el juego de canasta a canasta girando el móvil.',
+        'No hagas mucho zoom: los pabellones son más oscuros de lo que parecen y el zoom digital llena la imagen de ruido.',
+      ]}
+    />
+
+    <H2>Prepara la emisión en Calypso</H2>
+    <Steps
+      items={[
+        <>
+          Instala Calypso e indícale <B>dónde emites</B>: YouTube, Facebook, Twitch o cualquier servidor RTMP. Pega
+          la clave de emisión una vez y Calypso la guarda. Con Pro, YouTube se conecta con un toque y sin clave.
+        </>,
+        <>
+          Añade los dos <B>equipos</B> con sus escudos y jugadores. Solo lo haces una vez por equipo.
+        </>,
+        <>
+          Abre <B>Ajustes de overlays</B> y elige <B>Baloncesto</B> como deporte. El marcador gana sitio para
+          puntuaciones de tres cifras, el cuarto y las faltas de equipo.
+        </>,
+        <>
+          Elige el equipo local y el visitante y un <B>estilo</B> para el marcador. Puedes enseñar el quinteto
+          inicial antes del salto inicial.
+        </>,
+        <>
+          Ajusta el <B>reloj del partido</B>: cuenta atrás desde 10:00 por defecto (cuartos FIBA). Para cuartos de 8
+          minutos o cualquier otra duración, mantén pulsado el reloj y pon el tiempo.
+        </>,
+        'Sal en directo unos minutos antes del salto inicial y comprueba en otro móvil que la emisión se ve y se oye bien.',
+      ]}
+    />
+
+    <H2>Durante el partido</H2>
+    <Bullets
+      items={[
+        <>
+          <B>Puntos:</B> cada equipo tiene <B>+</B>, <B>+2</B> y <B>+3</B> para tiros libres, canastas y triples, y{' '}
+          <B>−</B> para corregir un error.
+        </>,
+        <>
+          <B>Faltas de equipo:</B> <B>F1</B> y <B>F2</B>, con + y −. Se ven en el marcador y vuelven a cero en cada
+          cuarto.
+        </>,
+        <>
+          <B>El reloj:</B> un toque lo arranca o lo para, así que puedes seguir el silbato del árbitro. Se detiene
+          solo en 00:00, y <B>↺</B> lo devuelve al inicio del cuarto.
+        </>,
+        <>
+          <B>Cuartos:</B> el botón de cuarto va 1Q, 2Q, 3Q, 4Q. Cada cambio reinicia el reloj y las faltas de equipo.
+        </>,
+        <>
+          <B>Repeticiones (Pro):</B> guarda una gran jugada y vuelve a enseñarla durante un tiempo muerto.
+        </>,
+      ]}
+    />
+    <P>
+      El marcador no incluye reloj de posesión ni los tiempos muertos que quedan. Mantenlo sencillo: marcador,
+      faltas, cuarto y reloj del partido es lo que busca el espectador.
+    </P>
+
+    <H2>Antes de cada partido</H2>
+    <Bullets
+      items={[
+        'Haz una emisión de prueba corta desde el pabellón, con el mismo móvil y la misma conexión.',
+        'Carga el móvil y la batería externa, y activa No molestar para que las llamadas no interrumpan la emisión.',
+        'Comprueba que los dos equipos están configurados, que elegiste Baloncesto y que el reloj arranca con el tiempo correcto.',
+        'Si la subida en el pabellón es floja, baja la calidad de tu perfil de emisión a 720p: una emisión fluida es mejor que una nítida que se corta.',
+      ]}
+    />
+
+    <H2>Cuánto cuesta</H2>
+    <P>
+      Calypso es gratis de instalar y emitir es gratis, sin anuncios. Las emisiones gratuitas llevan una pequeña
+      marca de Calypso en una esquina. Pro la quita y añade repeticiones y YouTube con un toque por 5,99 € al mes o
+      49,99 € al año.
+    </P>
+  </Guide>
+);
+
+const BasketballGuide = () => (useLang() === 'es' ? <BasketballGuideEs /> : <BasketballGuideEn />);
 
 export default BasketballGuide;

@@ -21,9 +21,26 @@ import PadelGuide from './components/PadelGuide';
 import BasketballGuide from './components/BasketballGuide';
 import Guides from './components/Guides';
 import Tutorials from './components/Tutorials';
+import { LangProvider } from './lang';
+import { langFromPath, routeFromPath, type RouteKey } from './routes';
 
-function App() {
-  const [path, setPath] = useState(typeof window !== 'undefined' ? window.location.pathname : '/');
+// Páginas interiores por clave de ruta; la home se compone aparte.
+const PAGES: Record<Exclude<RouteKey, 'home'>, React.ComponentType> = {
+  guides: Guides,
+  tutorials: Tutorials,
+  football: FootballGuide,
+  padel: PadelGuide,
+  basketball: BasketballGuide,
+  prism: VsPrism,
+  camerafi: VsCameraFi,
+  prismScoreboard: PrismScoreboard,
+  privacy: PrivacyPolicy,
+  terms: TermsOfService,
+};
+
+/** `path` solo lo pasa el prerender (en el servidor no hay `window`); en el navegador sale de la URL. */
+function App({ path: initialPath }: { path?: string }) {
+  const [path, setPath] = useState(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/'));
 
   useEffect(() => {
     const syncPath = () => setPath(window.location.pathname);
@@ -31,113 +48,45 @@ function App() {
     return () => window.removeEventListener('popstate', syncPath);
   }, []);
 
-  if (path === '/privacy' || path === '/privacy/') {
-    return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <PrivacyPolicy />
-        <Footer />
-      </div>
-    );
-  }
+  const route = routeFromPath(path);
+  const lang = route?.lang ?? langFromPath(path);
+  const key: RouteKey = route?.key ?? 'home';
 
-  if (path === '/vs-camerafi' || path === '/vs-camerafi/') {
-    return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <VsCameraFi />
-        <Footer />
-      </div>
-    );
-  }
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
-  if (path === '/vs-prism' || path === '/vs-prism/') {
+  if (key !== 'home') {
+    const Page = PAGES[key];
     return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <VsPrism />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (path === '/prism-scoreboard' || path === '/prism-scoreboard/') {
-    return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <PrismScoreboard />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (path === '/stream-football-match' || path === '/stream-football-match/') {
-    return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <FootballGuide />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (path === '/stream-padel-match' || path === '/stream-padel-match/') {
-    return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <PadelGuide />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (path === '/stream-basketball-game' || path === '/stream-basketball-game/') {
-    return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <BasketballGuide />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (path === '/tutorials' || path === '/tutorials/') {
-    return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <Tutorials />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (path === '/guides' || path === '/guides/') {
-    return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <Guides />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (path === '/terms' || path === '/terms/') {
-    return (
-      <div className="min-h-[100dvh] bg-ink-900 text-fg">
-        <TermsOfService />
-        <Footer />
-      </div>
+      <LangProvider lang={lang} route={key}>
+        <div className="min-h-[100dvh] bg-ink-900 text-fg">
+          <Page />
+          <Footer />
+        </div>
+      </LangProvider>
     );
   }
 
   return (
-    <div className="min-h-[100dvh] overflow-x-hidden bg-ink-900 text-fg">
-      <Header />
-      <main id="main-content">
-        <Hero />
-        <CameraStory />
-        <Features />
-        <Production />
-        <VideoSection />
-        <Screenshots />
-        <Pricing />
-        <Faq />
-        <Wishlist />
-        <Download />
-      </main>
-      <Footer />
-    </div>
+    <LangProvider lang={lang} route="home">
+      <div className="min-h-[100dvh] overflow-x-hidden bg-ink-900 text-fg">
+        <Header />
+        <main id="main-content">
+          <Hero />
+          <CameraStory />
+          <Features />
+          <Production />
+          <VideoSection />
+          <Screenshots />
+          <Pricing />
+          <Faq />
+          <Wishlist />
+          <Download />
+        </main>
+        <Footer />
+      </div>
+    </LangProvider>
   );
 }
 

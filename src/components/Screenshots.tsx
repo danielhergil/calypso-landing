@@ -1,17 +1,41 @@
 import React, { useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Reveal } from './ui';
+import { useLang } from '../lang';
 
-const SHOTS = [
-  { src: '/shots/signup.webp', caption: 'Sign up free, or continue with Google.' },
-  { src: '/shots/scoreboard.webp', caption: 'Score, fouls and periods from the camera screen.' },
-  { src: '/shots/teams.webp', caption: 'Badges, players and lineups per team.' },
-  { src: '/shots/schedule.webp', caption: 'Schedule the broadcast before kickoff.' },
-  { src: '/shots/youtube.webp', caption: 'The YouTube stream starts when the video arrives.' },
-  { src: '/shots/keys.webp', caption: 'Stream keys created and copied in-app.' },
-];
+const SRC = ['/shots/signup.webp', '/shots/scoreboard.webp', '/shots/teams.webp', '/shots/schedule.webp', '/shots/youtube.webp', '/shots/keys.webp'];
+
+const COPY = {
+  en: {
+    heading: 'Every screen, on the touchline.',
+    prev: 'Previous screens',
+    next: 'More screens',
+    captions: [
+      'Sign up free, or continue with Google.',
+      'Score, fouls and periods from the camera screen.',
+      'Badges, players and lineups per team.',
+      'Schedule the broadcast before kickoff.',
+      'The YouTube stream starts when the video arrives.',
+      'Stream keys created and copied in-app.',
+    ],
+  },
+  es: {
+    heading: 'Cada pantalla, en la banda.',
+    prev: 'Pantallas anteriores',
+    next: 'Más pantallas',
+    captions: [
+      'Regístrate gratis o continúa con Google.',
+      'Marcador, faltas y periodos desde la pantalla de cámara.',
+      'Escudos, jugadores y alineaciones por equipo.',
+      'Programa la retransmisión antes del saque inicial.',
+      'El directo de YouTube empieza cuando llega el vídeo.',
+      'Claves de emisión creadas y copiadas desde la app.',
+    ],
+  },
+};
 
 const Screenshots = () => {
+  const c = COPY[useLang()];
   const railRef = useRef<HTMLUListElement>(null);
 
   const scrollRail = (direction: 1 | -1) => {
@@ -28,20 +52,20 @@ const Screenshots = () => {
             id="screenshots-heading"
             className="max-w-[16ch] font-heading text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl"
           >
-            Every screen, on the touchline.
+            {c.heading}
           </h2>
 
           <div className="hidden shrink-0 gap-2 sm:flex">
             <button
               onClick={() => scrollRail(-1)}
-              aria-label="Previous screens"
+              aria-label={c.prev}
               className="rounded-full border border-white/15 p-3 text-fg transition-colors hover:border-brand hover:text-brand-light active:translate-y-[1px]"
             >
               <ArrowLeft size={18} />
             </button>
             <button
               onClick={() => scrollRail(1)}
-              aria-label="More screens"
+              aria-label={c.next}
               className="rounded-full border border-white/15 p-3 text-fg transition-colors hover:border-brand hover:text-brand-light active:translate-y-[1px]"
             >
               <ArrowRight size={18} />
@@ -55,11 +79,11 @@ const Screenshots = () => {
           ref={railRef}
           className="rail mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:px-6 lg:mt-14 lg:px-10"
         >
-          {SHOTS.map((shot) => (
-            <li key={shot.src} className="w-[260px] shrink-0 snap-start sm:w-[300px]">
+          {SRC.map((src, i) => (
+            <li key={src} className="w-[260px] shrink-0 snap-start sm:w-[300px]">
               <img
-                src={shot.src}
-                alt={shot.caption}
+                src={src}
+                alt={c.captions[i]}
                 loading="lazy"
                 className="aspect-[9/16] w-full rounded-card border border-white/[0.07] object-cover"
               />

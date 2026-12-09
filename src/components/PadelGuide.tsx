@@ -1,16 +1,17 @@
 import React from 'react';
 import Guide, { B, Bullets, H2, P, Steps } from './Guide';
+import { useLang } from '../lang';
 
 // Guía para «emitir un partido de pádel con marcador desde el móvil». El tanteo sigue
 // docs/FASE4_DEPORTE_PRIMERO.md §16 en calypso-rootencoder: ventajas, set a 6, tie-break a 7,
 // sin punto de oro ni super tie-break (si se añaden, cambiar la sección «Golden point…»).
 
-const PadelGuide = () => (
+const PadelGuideEn = () => (
   <Guide
     title="How to live stream a padel match from your phone, with a scoreboard"
     intro={
       <>
-        One Android phone is enough to stream a padel match to YouTube, Facebook or Twitch with the score on screen:
+        One phone is enough to stream a padel match to YouTube, Facebook or Twitch with the score on screen:
         points, games and sets, like on TV. With Calypso you don&rsquo;t count 15-30-40 yourself: you tap who won the
         point and the scoreboard does the rest.
       </>
@@ -21,7 +22,7 @@ const PadelGuide = () => (
     <Bullets
       items={[
         <>
-          <B>An Android phone</B> and <B>a tripod or a clamp</B> for the fence or the glass.
+          <B>A phone</B> and <B>a tripod or a clamp</B> for the fence or the glass.
         </>,
         <>
           <B>A power bank</B> if you stream several matches in a row.
@@ -114,5 +115,118 @@ const PadelGuide = () => (
     </P>
   </Guide>
 );
+
+const PadelGuideEs = () => (
+  <Guide
+    title="Cómo retransmitir un partido de pádel desde el móvil, con marcador"
+    intro={
+      <>
+        Un solo móvil basta para retransmitir un partido de pádel a YouTube, Facebook o Twitch con el marcador en
+        pantalla: puntos, juegos y sets, como en la tele. Con Calypso no cuentas tú el 15-30-40: tocas quién ganó el
+        punto y el marcador hace el resto.
+      </>
+    }
+    campaign="guide-padel"
+  >
+    <H2>Qué necesitas</H2>
+    <Bullets
+      items={[
+        <>
+          <B>Un móvil</B> y <B>un trípode o una pinza</B> para la reja o el cristal.
+        </>,
+        <>
+          <B>Una batería externa</B> si retransmites varios partidos seguidos.
+        </>,
+        <>
+          <B>Una buena conexión de subida</B> en la pista. El wifi del club suele estar saturado: haz una prueba de
+          velocidad desde el sitio donde vayas a grabar, y usa datos móviles si van mejor.
+        </>,
+        <>
+          <B>Un canal donde emitir.</B> En YouTube, hay que activar los directos una vez y puede tardar hasta 24
+          horas, así que hazlo un día antes. Emitir con una clave de emisión, como hace Calypso, no necesita los 50
+          suscriptores que pide la app de YouTube.
+        </>,
+      ]}
+    />
+
+    <H2>Dónde poner el móvil</H2>
+    <Bullets
+      items={[
+        'Detrás de una de las paredes de fondo, centrado y lo más alto que puedas: es el ángulo de la tele y enseña a las dos parejas y toda la pista.',
+        'Fuera del cristal si es posible, o con el objetivo pegado a él, para que no se cuelen reflejos ni marcas en el plano.',
+        'En horizontal, encuadrando toda la pista. Una vez colocado, no lo toques: en pádel funciona mejor un plano fijo que seguir la bola.',
+      ]}
+    />
+
+    <H2>Prepara la emisión en Calypso</H2>
+    <Steps
+      items={[
+        <>
+          Instala Calypso e indícale <B>dónde emites</B>: YouTube, Facebook, Twitch o cualquier servidor RTMP. Pega
+          la clave de emisión una vez y Calypso la guarda. Con Pro, YouTube se conecta con un toque y sin clave.
+        </>,
+        <>
+          Añade cada pareja como un <B>equipo</B>, con el nombre de sus dos jugadores (por ejemplo, &ldquo;García /
+          López&rdquo;), y con un escudo de club si lo tienes.
+        </>,
+        <>
+          Abre <B>Ajustes de overlays</B> y elige <B>Pádel</B> como deporte.
+        </>,
+        <>
+          Elige las dos parejas y un <B>estilo</B> para el marcador. Muestra los puntos en el centro, los juegos
+          debajo y los sets ganados a la derecha.
+        </>,
+        'Sal en directo unos minutos antes del primer saque y comprueba en otro móvil que la emisión se ve y se oye bien.',
+      ]}
+    />
+
+    <H2>Durante el partido</H2>
+    <Bullets
+      items={[
+        <>
+          <B>Puntos:</B> toca <B>+</B> en la pareja que ganó el punto. Calypso cuenta 15, 30, 40, iguales y ventaja,
+          y cierra el juego y el set solo.
+        </>,
+        <>
+          <B>Sets:</B> un set llega a 6 juegos con dos de ventaja. A 6-6 empieza solo un tie-break a 7, con los
+          puntos mostrados como números.
+        </>,
+        <>
+          <B>Errores:</B> <B>−</B> quita un punto del juego en curso, y los botones de juegos (<B>J1</B> y{' '}
+          <B>J2</B>, con + y −) suman o quitan juegos enteros, por ejemplo si te unes a un partido ya empezado.
+        </>,
+        <>
+          <B>Repeticiones (Pro):</B> guarda un punto espectacular y vuelve a enseñarlo en la emisión.
+        </>,
+      ]}
+    />
+
+    <H2>Punto de oro y supertie-break</H2>
+    <P>
+      Calypso juega los iguales con ventajas. Si tu liga usa el <B>punto de oro</B>, a 40-40 da el juego directamente
+      a la pareja ganadora con su botón <B>J+</B>. El <B>supertie-break</B> en lugar de un tercer set todavía no está
+      integrado.
+    </P>
+
+    <H2>Antes de cada partido</H2>
+    <Bullets
+      items={[
+        'Haz una emisión de prueba corta desde el club, con el mismo móvil y la misma conexión.',
+        'Carga el móvil y la batería externa, y activa No molestar para que las llamadas no interrumpan la emisión.',
+        'Comprueba que las dos parejas están configuradas y que elegiste Pádel, no Tenis.',
+        'Si la subida en el club es floja, baja la calidad de tu perfil de emisión a 720p: una emisión fluida es mejor que una nítida que se corta.',
+      ]}
+    />
+
+    <H2>Cuánto cuesta</H2>
+    <P>
+      Calypso es gratis de instalar y emitir es gratis, sin anuncios. Las emisiones gratuitas llevan una pequeña
+      marca de Calypso en una esquina. Pro la quita y añade repeticiones y YouTube con un toque por 5,99 € al mes o
+      49,99 € al año.
+    </P>
+  </Guide>
+);
+
+const PadelGuide = () => (useLang() === 'es' ? <PadelGuideEs /> : <PadelGuideEn />);
 
 export default PadelGuide;
