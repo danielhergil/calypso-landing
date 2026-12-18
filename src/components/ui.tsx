@@ -10,12 +10,33 @@ const STORE_TEXT = {
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.danihg.calypso';
 
 /**
+ * Procedencia de la visita: el `utm_source` con el que se entra (tiktok, instagram…) se guarda al cargar la web,
+ * porque la navegación interna pierde la query. Solo letras, cifras, guion y guion bajo.
+ */
+const ENTRY_KEY = 'calypso_entry_source';
+const ENTRY_SOURCE = (() => {
+  try {
+    const q = new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+    if (q) sessionStorage.setItem(ENTRY_KEY, q);
+    return sessionStorage.getItem(ENTRY_KEY);
+  } catch {
+    return null; // sin window o sin sessionStorage (modo privado estricto): se mide solo la sección
+  }
+})();
+
+/**
  * Enlace a Play con la procedencia en `referrer`: Play Console la reparte por utm_source y
- * utm_campaign en Adquisición de usuarios, así se sabe qué sección de la web trae instalaciones.
+ * utm_campaign en Adquisición de usuarios. `utm_source` es la red de origen si la hubo (?utm_source=tiktok)
+ * y, si no, la propia web; `utm_campaign` es la sección de la web que trae el clic.
  */
 export function playUrl(campaign: string) {
-  const referrer = `utm_source=calypso-app.es&utm_medium=landing&utm_campaign=${campaign}`;
+  const referrer = `utm_source=${ENTRY_SOURCE ?? 'calypso-app.es'}&utm_medium=landing&utm_campaign=${campaign}`;
   return `${PLAY_STORE_URL}&referrer=${encodeURIComponent(referrer)}`;
+}
+
+/** Enlace a la App Store; `ct` es la campaña de App Analytics: `red-sección` si hubo red de origen. */
+export function appStoreUrl(campaign: string) {
+  return `${APP_STORE_URL}?ct=${encodeURIComponent(ENTRY_SOURCE ? `${ENTRY_SOURCE}-${campaign}` : campaign)}`;
 }
 
 /**
@@ -131,7 +152,7 @@ export function AppStoreButton({
 }) {
   return (
     <a
-      href={`${APP_STORE_URL}?ct=${encodeURIComponent(campaign)}`}
+      href={appStoreUrl(campaign)}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center justify-center gap-3 rounded-full border border-white/15 font-semibold text-fg
@@ -172,7 +193,7 @@ export function StoreBadges({ campaign, className = '' }: { campaign: string; cl
         <img src="/badge_google_play.png" alt={STORE_TEXT[useLang()].play} className="h-14 w-auto" />
       </a>
       <a
-        href={`${APP_STORE_URL}?ct=${encodeURIComponent(campaign)}`}
+        href={appStoreUrl(campaign)}
         target="_blank"
         rel="noopener noreferrer"
         className="transition-opacity hover:opacity-85"
