@@ -2,7 +2,11 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(es/)?go",
+      "source": "/go",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/es/go",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ],
