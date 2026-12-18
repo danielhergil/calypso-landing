@@ -40,6 +40,14 @@ const pages = [
   },
   { key: 'privacy', en: { title: 'Privacy Policy', mustContain: 'YouTube' }, es: null },
   { key: 'terms', en: { title: 'Terms of Service', mustContain: 'YouTube' }, es: null },
+  // Destino del enlace de la bio (TikTok, Instagram): sin prerender Vercel devuelve 404. Va con noindex por cabecera (vercel.json).
+  {
+    key: 'go',
+    en: { title: 'Stream your match live from your phone', mustContain: 'Stream your match live from your phone',
+      description: 'Score, clock and replays on screen. Free to start, no ads. Calypso for Android and iPhone.' },
+    es: { title: 'Retransmite tu partido en directo desde el móvil', mustContain: 'Retransmite tu partido en directo desde el móvil',
+      description: 'Marcador, reloj y repeticiones en pantalla. Gratis para empezar, sin anuncios. Calypso para Android y iPhone.' },
+  },
   {
     key: 'camerafi',
     en: { title: 'Calypso vs CameraFi Live', mustContain: 'CameraFi',
