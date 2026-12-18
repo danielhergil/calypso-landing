@@ -6,7 +6,7 @@ export const SITE = 'https://www.calypso-app.es';
 
 export type RouteKey =
   | 'home' | 'guides' | 'tutorials' | 'football' | 'padel' | 'basketball'
-  | 'prism' | 'camerafi' | 'prismScoreboard' | 'privacy' | 'terms';
+  | 'prism' | 'camerafi' | 'prismScoreboard' | 'privacy' | 'terms' | 'go';
 
 // es = null: la página solo existe en inglés (los textos legales no se traducen).
 export const ROUTES: Record<RouteKey, { en: string; es: string | null }> = {
@@ -21,6 +21,7 @@ export const ROUTES: Record<RouteKey, { en: string; es: string | null }> = {
   prismScoreboard: { en: '/prism-scoreboard', es: '/es/marcador-en-prism' },
   privacy: { en: '/privacy', es: null },
   terms: { en: '/terms', es: null },
+  go: { en: '/go', es: '/es/go' }, // destino del enlace de la bio (TikTok, Instagram); no se indexa
 };
 
 const clean = (path: string) => (path.length > 1 ? path.replace(/\/+$/, '') : path) || '/';

@@ -1,5 +1,11 @@
 {
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(es/)?go",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
   "redirects": [
     {
       "source": "/es/",

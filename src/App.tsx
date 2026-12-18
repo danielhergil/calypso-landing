@@ -21,6 +21,7 @@ import PadelGuide from './components/PadelGuide';
 import BasketballGuide from './components/BasketballGuide';
 import Guides from './components/Guides';
 import Tutorials from './components/Tutorials';
+import Bio from './components/Bio';
 import { LangProvider } from './lang';
 import { langFromPath, routeFromPath, type RouteKey } from './routes';
 
@@ -36,6 +37,7 @@ const PAGES: Record<Exclude<RouteKey, 'home'>, React.ComponentType> = {
   prismScoreboard: PrismScoreboard,
   privacy: PrivacyPolicy,
   terms: TermsOfService,
+  go: Bio,
 };
 
 /** `path` solo lo pasa el prerender (en el servidor no hay `window`); en el navegador sale de la URL. */
